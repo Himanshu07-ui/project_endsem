@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimatrix Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --omni-green: #00ff41;
+            --omni-glow: rgba(0, 255, 65, 0.6);
+            --metal: #2c2c2c;
+        }
+
+        body {
+            background: radial-gradient(circle, #111 0%, #000 100%);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Ambient Background Light */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .header h1 {
+            letter-spacing: 5px;
+            margin: 0;
+            color: var(--omni-green);
+            text-shadow: 0 0 20px var(--omni-green);
+        }
+
+        /* THE WATCH BODY */
+        .omnitrix-base {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(145deg, #333, #111);
+            border-radius: 50%;
+            border: 10px solid #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8), inset 0 0 20px #000;
+        }
+
+        /* Glowing Ring */
+        .outer-ring {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border: 2px solid var(--omni-green);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--omni-green);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.4; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* SCREEN AREA */
+        .screen {
+            width: 250px;
+            height: 250px;
+            background: #000;
+            border-radius: 50%;
+            border: 4px solid var(--omni-green);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        /* SCANLINE EFFECT */
+        .screen::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 255, 65, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* ALIEN IMAGES */
+        .alien-img {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px var(--omni-green)) brightness(1.2);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: scale(0.5) translateY(50px);
+        }
+
+        /* LOGIC - NO JS REQUIRED */
+        input[type="radio"] { display: none; }
+
+        #a1:checked ~ .omnitrix-base .img-1,
+        #a2:checked ~ .omnitrix-base .img-2,
+        #a3:checked ~ .omnitrix-base .img-3,
+        #a4:checked ~ .omnitrix-base .img-4 {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* CONTROL BUTTONS (THE DIAL) */
+        .controls {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: #222;
+            border: 2px solid var(--omni-green);
+            color: var(--omni-green);
+            cursor: pointer;
+            text-align: center;
+            transition: 0.3s;
+            border-radius: 5px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: var(--omni-green);
+            color: black;
+            box-shadow: 0 0 20px var(--omni-green);
+        }
+
+        /* Active Button Style */
+        #a1:checked ~ .controls label[for="a1"],
+        #a2:checked ~ .controls label[for="a2"],
+        #a3:checked ~ .controls label[for="a3"],
+        #a4:checked ~ .controls label[for="a4"] {
+            background: var(--omni-green);
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>OMNITRIX</h1>
+        <p style="color: #888;">SELECT YOUR HERO</p>
+    </div>
+
+    <input type="radio" name="alien" id="a1" checked>
+    <input type="radio" name="alien" id="a2">
+    <input type="radio" name="alien" id="a3">
+    <input type="radio" name="alien" id="a4">
+
+    <div class="omnitrix-base">
+        <div class="outer-ring"></div>
+        <div class="screen">
+            <img src="https://imgs.search.brave.com/siybdzgA144pF_CJXEIUKXx3IT3S0S88nvl8Yuzekfk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDM3NTky/MzIuanBn" class="alien-img img-1" alt="Heatblast">
+            <img src="https://imgs.search.brave.com/S0vILOuk69A6mBde9zJQ9XL2c-Q1DD44GAp8l1o6IsA/rs:fit:500:0:1:0/g:ce/aHR0cDovL2JlbjEw/aGVyby5jb20vd3At/Y29udGVudC91cGxv/YWRzLzIwMTYvMDcv/Zm91cmFybXNfb2Zp/Y2lhbF8yLnBuZw" class="alien-img img-2" alt="Four Arms">
+            <img src="https://imgs.search.brave.com/Fhma6v01GbU3LCgYHKGl0AJ418MmY8ip6DEOr4ZZXbU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDkxMDA5/MzkucG5n" class="alien-img img-3" alt="XLR8">
+            <img src="https://imgs.search.brave.com/l2-NGISWpSyjYPvWjXmtWWxNHkoGmO9fBS8cPzz0_mo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLmVi/YXlpbWcuY29tL2lt/YWdlcy9nLzlFc0FB/ZVN3MW9CbjN1czkv/cy1sNTAwLndlYnA" class="alien-img img-4" alt="Diamondhead">
+        </div>
+    </div>
+
+    <div class="controls">
+        <label for="a1" class="btn">HEATBLAST</label>
+        <label for="a2" class="btn">FOUR ARMS</label>
+        <label for="a3" class="btn">XLR8</label>
+        <label for="a4" class="btn">DIAMONDHEAD</label>
+    </div>
+
+</body>
+</html>
